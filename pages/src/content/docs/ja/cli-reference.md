@@ -197,6 +197,8 @@ ocr review -c abc123
 
 **Conversations** を開くと、記録された Analysis の各リクエストについて、モデルの応答、ツール呼び出しとその結果を確認できます。この対話記録は HTML エクスポートには含まれません。レポートの Markdown、結果のメタデータ、根拠、実行ログは `~/.opencodereview/sessions/<encoded-repo>/<session-id>/analysis/` に保存されます。根拠やログにはソースコードが含まれることがあります。分析が完了していない場合、最終状態が記録されていないことがあります。
 
+OCR のビルドバージョンは、`analysis/result.json` の `ocr_version` または統合レポート JSON の `manifest.execution.ocr_version` で確認できます。`--background` の `content_hash` は入力テキスト全体の SHA-256 ハッシュ値です。
+
 `OCR_RAW_LOGGING=1` を設定すると、Review と Analysis の HTTP リクエストは、試行ごとに OCR の保存ディレクトリ内の同じ[生ログ](../telemetry/) `raw/<encoded-repo>/<session-id>.jsonl` に記録されます。このファイルは Analysis の実行ログとは別です。
 
 ### 中断したレビューの再開
@@ -645,7 +647,7 @@ Model:  <effective model>
 ### `ocr llm providers`
 
 ```text
-ocr llm providers
+ocr llm providers [--json]
 ```
 
 各組み込み LLM プロバイダーを 3 列のテーブルで一覧表示します:
@@ -659,6 +661,10 @@ Built-in providers:
 ```
 
 続いて、`ocr config provider` で対話的に設定するか、`ocr config set provider <name>` で非対話的に設定できる旨のヒントが表示されます。
+
+| Flag | デフォルト | 説明 |
+|---|---|---|
+| `--json` | `false` | テーブルではなく、プロバイダーのメタデータとモデルカタログを JSON 配列として出力します。 |
 
 ## `ocr viewer`
 

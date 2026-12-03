@@ -230,6 +230,10 @@ Its Markdown, result metadata, evidence, and execution trace live under
 `~/.opencodereview/sessions/<encoded-repo>/<session-id>/analysis/`. Evidence and
 logs can contain source text. An unfinished run may have no final status.
 
+The OCR build version is `ocr_version` in `analysis/result.json` and
+`manifest.execution.ocr_version` in the combined review JSON. For `--background`,
+`content_hash` is the SHA-256 hash of the full text.
+
 With `OCR_RAW_LOGGING=1`, Review and Analysis HTTP attempts share one
 [raw capture](../telemetry/) at `raw/<encoded-repo>/<session-id>.jsonl` under
 the OCR storage directory, separate from the Analysis execution trace.
@@ -723,7 +727,7 @@ which.
 ### `ocr llm providers`
 
 ```text
-ocr llm providers
+ocr llm providers [--json]
 ```
 
 Lists every built-in LLM provider in a three-column table:
@@ -738,6 +742,10 @@ Built-in providers:
 
 Followed by a hint to configure one interactively with `ocr config
 provider` or non-interactively with `ocr config set provider <name>`.
+
+| Flag | Default | Description |
+|---|---|---|
+| `--json` | `false` | Emit provider metadata and model catalogs as a JSON array instead of the table. |
 
 ## `ocr viewer`
 

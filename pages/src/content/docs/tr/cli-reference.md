@@ -183,6 +183,8 @@ Kısmi klonlarda analiz önce yerel nesneleri okur. Gerekli bir blob eksikse ve 
 
 `--analysis` kullanıldığında `ocr viewer`, aynı oturum kimliğiyle **Review** ve **Analysis** sekmelerini tek bir raporda açar. **Analysis** sekmesinde yürütme durumu, kapsamdaki değişen dosyalar (okunan dosyaların listesi değil), modelin değerlendirmesi ve dayanakları gösterilir. Metindeki numaralı bir kaynağı seçerek ilgili kanıtı okuyabilir, **Evidence** bölümünü açarak atıf yapılan ve yapılmayan tüm gözlemleri görebilirsiniz. **Conversations** bölümünde kaydedilen analiz isteklerini, model yanıtlarını, araç çağrılarını ve sonuçlarını inceleyebilirsiniz. Bu kayıt HTML dışa aktarımına dahil edilmez. Analizin Markdown dosyası, sonuç üst verileri, kanıtları ve yürütme kaydı `~/.opencodereview/sessions/<encoded-repo>/<session-id>/analysis/` altında saklanır. Kanıtlar ve günlükler kaynak kodu içerebilir. Tamamlanmamış bir çalıştırmanın nihai durumu olmayabilir.
 
+OCR derleme sürümü, `analysis/result.json` dosyasındaki `ocr_version` alanında ve birleşik JSON raporundaki `manifest.execution.ocr_version` alanında yer alır. `--background` girdisinin `content_hash` alanı, metnin tamamının SHA-256 özetini içerir.
+
 `OCR_RAW_LOGGING=1` ayarlandığında Review ve Analysis tarafından yapılan her HTTP isteği denemesi, OCR depolama dizinindeki `raw/<encoded-repo>/<session-id>.jsonl` adlı ortak [ham günlük dosyasına](../telemetry/) yazılır. Analysis yürütme kaydı ayrı tutulur.
 
 ### Yarıda kalan incelemeye devam etme {#resuming-interrupted-reviews}
@@ -582,7 +584,7 @@ Sıfırdan farklı çıkış, eksik uç nokta yapılandırması veya istek hatas
 ### `ocr llm providers` {#ocr-llm-providers}
 
 ```text
-ocr llm providers
+ocr llm providers [--json]
 ```
 
 Yerleşik sağlayıcıları üç sütunlu tabloda listeler:
@@ -596,6 +598,10 @@ Built-in providers:
 ```
 
 Ardından etkileşimli `ocr config provider` veya etkileşimsiz `ocr config set provider <name>` ile yapılandırma ipucu gösterilir.
+
+| Seçenek | Varsayılan | Açıklama |
+|---|---|---|
+| `--json` | `false` | Sağlayıcıların üst verilerini ve model listelerini tablo yerine bir JSON dizisi olarak gösterir. |
 
 ## `ocr viewer` {#ocr-viewer}
 
